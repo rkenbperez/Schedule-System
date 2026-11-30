@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Badge } from '../../../components/ui';
+import { cn } from '../../../lib/cn';
 import { useMe } from '../../../hooks/useAuth';
 
 export interface CourseCardProps {
@@ -11,6 +12,7 @@ export interface CourseCardProps {
   studentCount: number | null;
   label: string;
   scheduled: boolean;
+  className?: string;
 }
 
 export default function CourseCard({
@@ -21,6 +23,7 @@ export default function CourseCard({
   studentCount,
   label,
   scheduled,
+  className,
 }: CourseCardProps) {
   const { name: teacherName } = useParams<{ name: string }>();
   const { data: user } = useMe({ enabled: true });
@@ -29,13 +32,18 @@ export default function CourseCard({
   return (
     <Link
       to={`/teacher/${teacher}/assignments/${id}`}
-      className='group flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-5 transition hover:border-apple-green-300 hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-apple-green-600'
+      className={cn(
+        'group flex h-full flex-col gap-3 rounded-card border border-border bg-surface p-4 transition hover:border-apple-green-300 hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-apple-green-600 sm:gap-4 sm:p-5',
+        className
+      )}
     >
       <div className='flex flex-wrap items-start justify-between gap-2'>
         <div className='min-w-0'>
-          <h3 className='text-h3 text-text-primary'>{code}</h3>
+          <h3 className='text-body font-semibold text-text-primary sm:text-h3'>{code}</h3>
           {title !== code && (
-            <p className='mt-0.5 text-body-sm text-text-secondary'>{title}</p>
+            <p className='mt-0.5 text-body-sm text-text-secondary max-sm:hidden'>
+              {title}
+            </p>
           )}
         </div>
         <Badge tone={scheduled ? 'success' : 'warning'}>
@@ -43,7 +51,7 @@ export default function CourseCard({
         </Badge>
       </div>
 
-      <dl className='grid grid-cols-2 gap-4 border-t border-border-light pt-4'>
+      <dl className='grid grid-cols-1 gap-3 border-t border-border-light pt-4 max-sm:hidden sm:grid-cols-2 sm:gap-4'>
         <div>
           <dt className='text-caption uppercase tracking-wide text-text-tertiary'>
             Section
@@ -62,7 +70,7 @@ export default function CourseCard({
         </div>
       </dl>
 
-      <span className='mt-auto inline-flex min-h-11 items-center gap-1.5 text-body-sm font-medium text-apple-green-700'>
+      <span className='mt-auto inline-flex min-h-11 items-center gap-1.5 text-body-sm font-medium text-apple-green-700 max-sm:hidden'>
         View details
         <ArrowRight
           size={15}

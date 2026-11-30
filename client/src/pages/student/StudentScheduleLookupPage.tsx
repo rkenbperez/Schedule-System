@@ -107,7 +107,10 @@ export default function StudentScheduleLookupPage() {
     [termSchedule]
   );
 
-  const sections = termSections?.sections ?? [];
+  const sections = useMemo(
+    () => termSections?.sections ?? [],
+    [termSections]
+  );
 
   const departments = useMemo(() => {
     const seen = new Set<string>();
@@ -282,8 +285,8 @@ export default function StudentScheduleLookupPage() {
   }
 
   return (
-    <section className='w-full px-4 py-8'>
-      <p className='mb-6 text-sm text-text-secondary'>
+    <section className='w-full py-2 sm:py-8'>
+      <p className='mb-3 text-body-sm text-text-secondary sm:mb-6 sm:text-sm'>
         {selectedTermObj?.name ?? '1st semester, 2026 to 2027'}
       </p>
 
@@ -312,7 +315,7 @@ export default function StudentScheduleLookupPage() {
       />
 
       {filteredClasses.length === 0 && (
-        <div className='rounded-card border border-border bg-surface p-16 text-center'>
+        <div className='rounded-card border border-border bg-surface p-8 text-center sm:p-16'>
           <Calendar size={48} className='mx-auto mb-4 opacity-50' />
           <h3 className='text-sm font-medium text-text-primary mb-1'>
             No classes found

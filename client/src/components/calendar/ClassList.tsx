@@ -17,38 +17,38 @@ export function ClassList({ classes }: ClassListProps) {
 
   return (
     <div className='rounded-card border border-border bg-surface overflow-x-auto'>
-      <table className='w-full min-w-[640px] text-xs'>
+      <table className='w-full text-xs'>
         <thead className='sticky top-0 z-10 bg-surface border-b border-border'>
           <tr className='text-left text-[10px] text-text-secondary uppercase'>
-            <th className='px-3 py-2'>Day</th>
-            <th className='px-3 py-2'>Time</th>
-            <th className='px-3 py-2'>Course</th>
-            <th className='px-3 py-2'>Section</th>
-            <th className='px-3 py-2'>Professor</th>
-            <th className='px-3 py-2'>Room</th>
-            <th className='px-3 py-2'>Mode</th>
+            <th className='px-2 py-2 sm:px-3'>Day</th>
+            <th className='px-2 py-2 sm:px-3'>Time</th>
+            <th className='px-2 py-2 sm:px-3'>Course</th>
+            <th className='hidden px-2 py-2 sm:table-cell sm:px-3'>Section</th>
+            <th className='hidden px-2 py-2 sm:table-cell sm:px-3'>Professor</th>
+            <th className='hidden px-2 py-2 sm:table-cell sm:px-3'>Room</th>
+            <th className='px-2 py-2 sm:px-3'>Mode</th>
           </tr>
         </thead>
         <tbody>
           {sorted.map((cls: PublicClass) => (
             <tr key={cls.id} className='border-b border-border-light hover:bg-surface-secondary'>
-              <td className='px-3 py-2 text-text-secondary'>{DAY_LABELS[cls.day]}</td>
-              <td className='px-3 py-2 text-text-secondary'>
+              <td className='px-2 py-2 text-text-secondary sm:px-3'>{DAY_LABELS[cls.day]}</td>
+              <td className='px-2 py-2 text-text-secondary sm:px-3'>
                 {formatCompactTime(cls.start_time, cls.end_time)}
               </td>
-              <td className='px-3 py-2 text-text-primary truncate max-w-[120px]'>
+              <td className='max-w-[120px] truncate px-2 py-2 text-text-primary sm:px-3'>
                 {cls.subject.code} - {cls.subject.title}
               </td>
-              <td className='px-3 py-2 text-text-secondary truncate'>
+              <td className='hidden px-2 py-2 text-text-secondary truncate sm:table-cell sm:px-3'>
                 {cls.section.name}
               </td>
-              <td className='px-3 py-2 text-text-secondary truncate'>
+              <td className='hidden px-2 py-2 text-text-secondary truncate sm:table-cell sm:px-3'>
                 {cls.professor.name}
               </td>
-              <td className='px-3 py-2 text-text-secondary truncate'>
+              <td className='hidden px-2 py-2 text-text-secondary truncate sm:table-cell sm:px-3'>
                 {cls.room?.name ?? 'Unassigned'}
               </td>
-              <td className='px-3 py-2'>
+              <td className='px-2 py-2 sm:px-3'>
                 <ModeBadge mode={cls.mode_display} />
               </td>
             </tr>

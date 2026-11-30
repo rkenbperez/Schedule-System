@@ -334,9 +334,9 @@ export default function ProfessorAvailabilityGrid({
         )}
       </CardHeader>
 
-      <CardBody className='space-y-3'>
+      <CardBody className='flex flex-wrap gap-2 sm:block sm:space-y-3'>
         {error && (
-          <Alert tone='danger' title='Invalid time window'>
+          <Alert tone='danger' title='Invalid time window' className='w-full'>
             {error}
           </Alert>
         )}
@@ -344,10 +344,10 @@ export default function ProfessorAvailabilityGrid({
         {byDay.map((day) => (
           <div
             key={day.index}
-            className='rounded-control border border-border bg-surface p-3'
+            className='grow basis-full min-w-0 rounded-control border border-border bg-surface p-2 sm:grow-0 sm:basis-auto sm:p-3'
           >
             <div className='flex items-center justify-between gap-2'>
-              <h3 className='text-body-sm font-medium text-text-primary'>
+              <h3 className='min-w-0 truncate text-caption font-medium text-text-primary sm:text-body-sm'>
                 {day.name}
               </h3>
               {!readOnly && (
@@ -357,6 +357,7 @@ export default function ProfessorAvailabilityGrid({
                   size='sm'
                   onClick={() => handleAdd(day.index)}
                   disabled={isSaving}
+                  className='max-sm:h-7 max-sm:min-h-0 max-sm:gap-1 max-sm:px-1.5 max-sm:text-caption'
                   icon={<Plus size={14} aria-hidden='true' />}
                 >
                   Add hours
@@ -365,11 +366,11 @@ export default function ProfessorAvailabilityGrid({
             </div>
 
             {day.windows.length === 0 ? (
-              <p className='mt-2 text-caption text-text-tertiary'>
+              <p className='mt-1.5 text-caption text-text-tertiary sm:mt-2'>
                 No availability set.
               </p>
             ) : (
-              <div className='mt-2 space-y-2'>
+              <div className='mt-1.5 space-y-1.5 sm:mt-2 sm:space-y-2'>
                 {day.windows.map((window) => {
                   const start = toMinutes(window.start_time);
                   const end = toMinutes(window.end_time);
@@ -379,9 +380,9 @@ export default function ProfessorAvailabilityGrid({
                   return (
                     <div
                       key={window.id}
-                      className='flex flex-wrap items-center gap-2 rounded-control border border-border-light bg-surface-secondary p-2'
+                      className='flex flex-wrap items-center gap-1.5 rounded-control border border-border-light bg-surface-secondary p-1.5 sm:gap-2 sm:p-2'
                     >
-                      <label className='flex items-center gap-1 text-caption text-text-secondary'>
+                      <label className='flex min-w-0 flex-1 basis-28 items-center gap-1 text-caption text-text-secondary'>
                         Start
                         <select
                           aria-label={`${day.name} start time`}
@@ -392,7 +393,7 @@ export default function ProfessorAvailabilityGrid({
                               start_time: event.target.value,
                             })
                           }
-                          className='h-11 rounded-control border border-border bg-surface px-2 text-body-sm text-text-primary sm:h-9'
+                          className='h-9 min-w-0 flex-1 rounded-control border border-border bg-surface px-2 text-caption text-text-primary sm:text-body-sm'
                         >
                           {HOURS.filter((hour) => hour < END_HOUR).map(
                             (hour) => (
@@ -404,9 +405,9 @@ export default function ProfessorAvailabilityGrid({
                         </select>
                       </label>
 
-                      <span className='text-caption text-text-tertiary'>to</span>
+                      <span className='text-caption text-text-tertiary max-sm:hidden'>to</span>
 
-                      <label className='flex items-center gap-1 text-caption text-text-secondary'>
+                      <label className='flex min-w-0 flex-1 basis-28 items-center gap-1 text-caption text-text-secondary'>
                         End
                         <select
                           aria-label={`${day.name} end time`}
@@ -417,7 +418,7 @@ export default function ProfessorAvailabilityGrid({
                               end_time: event.target.value,
                             })
                           }
-                          className='h-11 rounded-control border border-border bg-surface px-2 text-body-sm text-text-primary sm:h-9'
+                          className='h-9 min-w-0 flex-1 rounded-control border border-border bg-surface px-2 text-caption text-text-primary sm:text-body-sm'
                         >
                           {endOptions.map((hour) => (
                             <option key={hour} value={timeValue(hour)}>
@@ -432,7 +433,7 @@ export default function ProfessorAvailabilityGrid({
                         disabled={readOnly || isSaving}
                         onClick={() => handlePreferred(window)}
                         aria-pressed={window.is_preferred}
-                        className={`rounded-pill px-2.5 py-1 text-caption font-medium transition-colors ${
+                        className={`shrink-0 rounded-pill px-2.5 py-1 text-caption font-medium transition-colors ${
                           window.is_preferred
                             ? 'bg-apple-green-600 text-white'
                             : 'border border-apple-green-300 bg-apple-green-50 text-apple-green-700'
@@ -449,7 +450,7 @@ export default function ProfessorAvailabilityGrid({
                             setConfirmAction({ type: 'one', id: window.id })
                           }
                           aria-label={`Remove ${day.name} availability`}
-                          className='ml-auto flex h-11 w-11 items-center justify-center rounded-control border border-border text-text-tertiary transition-colors hover:bg-danger-soft hover:text-danger sm:h-9 sm:w-9'
+                          className='ml-auto flex h-8 w-8 items-center justify-center rounded-control border border-border text-text-tertiary transition-colors hover:bg-danger-soft hover:text-danger sm:h-9 sm:w-9'
                         >
                           <X size={14} aria-hidden='true' />
                         </button>

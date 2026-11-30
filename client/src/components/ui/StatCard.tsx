@@ -33,11 +33,13 @@ export function StatCard({
         <p className='truncate text-body-sm font-medium text-text-secondary'>
           {label}
         </p>
-        <p className='mt-0.5 text-numeric text-text-primary tabular-nums'>
+        <p className='mt-0.5 text-numeric text-text-primary tabular-nums max-sm:text-h3'>
           {value}
         </p>
         {hint && (
-          <p className='mt-0.5 text-caption text-text-tertiary'>{hint}</p>
+          <p className='mt-0.5 text-caption text-text-tertiary max-sm:hidden'>
+            {hint}
+          </p>
         )}
       </div>
     </div>

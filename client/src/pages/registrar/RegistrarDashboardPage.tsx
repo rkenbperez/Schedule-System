@@ -168,12 +168,12 @@ export default function RegistrarDashboardPage() {
         title='Registrar dashboard'
         description={`${termLabel} · A snapshot of teaching load and schedule progress.`}
         actions={
-          <div className='grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:w-auto'>
+          <div className='flex w-full flex-row flex-wrap items-center gap-2 max-sm:items-stretch lg:w-auto'>
             <LinkButton
               to='/registrar/master-data?tab=professors'
               variant='secondary'
               icon={<Plus size={17} aria-hidden='true' />}
-              className='w-full lg:w-auto'
+              className='flex-1 min-w-0 whitespace-normal text-center text-xs leading-tight max-sm:h-auto max-sm:py-2 sm:text-body'
             >
               Manage Teachers
             </LinkButton>
@@ -181,7 +181,7 @@ export default function RegistrarDashboardPage() {
               to='/registrar/timetable'
               variant='secondary'
               icon={<CalendarDays size={17} aria-hidden='true' />}
-              className='w-full lg:w-auto'
+              className='flex-1 min-w-0 whitespace-normal text-center text-xs leading-tight max-sm:h-auto max-sm:py-2 sm:text-body'
             >
               View timetable
             </LinkButton>
@@ -194,7 +194,7 @@ export default function RegistrarDashboardPage() {
               }}
               disabled={!runId}
               title={!runId ? 'No schedule data to export yet' : undefined}
-              className='w-full lg:w-auto'
+              className='flex-1 min-w-0 whitespace-normal text-center text-xs leading-tight max-sm:h-auto max-sm:py-2 sm:text-body'
             >
               Export
             </Button>
@@ -206,7 +206,7 @@ export default function RegistrarDashboardPage() {
                   setGenerateError(null);
                   setGeneratePanelOpen(true);
                 }}
-                className='w-full lg:w-auto'
+                className='flex-1 min-w-0 whitespace-normal text-center text-xs leading-tight max-sm:h-auto max-sm:py-2 sm:text-body'
               >
                 Generate from Published
               </Button>
@@ -217,39 +217,43 @@ export default function RegistrarDashboardPage() {
 
       {loading ? (
         <>
-          <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4'>
+          <div className='flex flex-wrap gap-3'>
             {Array.from({ length: 4 }).map((_, index) => (
-              <CardSkeleton key={index} />
+              <CardSkeleton key={index} className='grow shrink basis-40 min-w-0' />
             ))}
           </div>
           <LoadingState label='Loading teachers and assignments…' />
         </>
       ) : (
         <>
-          <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4'>
+          <div className='flex flex-wrap gap-3'>
             <StatCard
               icon={Users}
               label='Teachers'
               value={teachersList.length}
               hint='Active teaching staff'
+              className='grow shrink basis-40 min-w-0'
             />
             <StatCard
               icon={BookOpen}
               label='Assignments'
               value={allAssignments.length}
               hint='Course sections this term'
+              className='grow shrink basis-40 min-w-0'
             />
             <StatCard
               icon={Clock}
               label='Unscheduled meetings'
               value={unscheduledCount}
               hint={unscheduledCount > 0 ? 'Needs attention' : 'All scheduled'}
+              className='grow shrink basis-40 min-w-0'
             />
             <StatCard
               icon={Activity}
               label='Schedules created'
               value={allSchedules.length}
               hint='Classes placed in the timetable'
+              className='grow shrink basis-40 min-w-0'
             />
             {publishedCount > 0 && (
               <StatCard
@@ -257,6 +261,7 @@ export default function RegistrarDashboardPage() {
                 label='Published Preferences'
                 value={publishedCount}
                 hint='Ready for schedule generation'
+                className='grow shrink basis-40 min-w-0'
               />
             )}
           </div>
