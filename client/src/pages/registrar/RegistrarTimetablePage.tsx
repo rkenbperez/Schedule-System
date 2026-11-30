@@ -412,6 +412,7 @@ export default function RegistrarTimetablePage() {
               icon={<Trash2 size={16} aria-hidden='true' />}
               onClick={() => setClearConfirmOpen(true)}
               disabled={totalClasses === 0}
+              className='max-sm:h-9 max-sm:px-3 max-sm:text-body-sm'
             >
               Clear all
             </Button>
@@ -420,6 +421,7 @@ export default function RegistrarTimetablePage() {
               icon={<Download size={16} aria-hidden='true' />}
               onClick={() => setExportOpen(true)}
               disabled={totalClasses === 0}
+              className='max-sm:h-9 max-sm:px-3 max-sm:text-body-sm'
             >
               Export
             </Button>
@@ -427,6 +429,7 @@ export default function RegistrarTimetablePage() {
               to='/registrar/schedule-management'
               variant='secondary'
               icon={<RefreshCw size={16} aria-hidden='true' />}
+              className='max-sm:h-9 max-sm:px-3 max-sm:text-body-sm'
             >
               Generate
             </LinkButton>
@@ -470,9 +473,9 @@ export default function RegistrarTimetablePage() {
         </Alert>
       )}
 
-      <div className='space-y-3 rounded-card border border-border bg-surface p-3 sm:p-4'>
-            <div className='flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
-              <div className='flex flex-col gap-3 sm:flex-row sm:items-end'>
+      <div className='space-y-2 rounded-card border border-border bg-surface p-2.5 sm:p-4'>
+            <div className='flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between'>
+              <div className='flex flex-col gap-2 sm:flex-row sm:items-end'>
                 <TextField
                   id='timetable-search'
                   label='Filter by professor'
@@ -481,6 +484,7 @@ export default function RegistrarTimetablePage() {
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder='Search professor…'
                   containerClassName='w-full sm:max-w-xs'
+                  className='max-sm:h-9'
                 />
                 <SelectField
                   id='timetable-department'
@@ -491,6 +495,7 @@ export default function RegistrarTimetablePage() {
                     setDepartmentFilter(value === '' ? null : Number(value));
                   }}
                   containerClassName='w-full sm:max-w-xs'
+                  className='max-sm:h-9'
                 >
                   <option value=''>All Departments</option>
                   {departments.map((department) => (
@@ -500,7 +505,7 @@ export default function RegistrarTimetablePage() {
                   ))}
                 </SelectField>
               </div>
-              <p className='text-body-sm text-text-secondary'>
+              <p className='text-caption text-text-secondary'>
                 Showing {filteredSchedules.length} of {totalClasses} classes
               </p>
             </div>
@@ -645,7 +650,7 @@ export default function RegistrarTimetablePage() {
                 </TableContainer>
               </div>
 
-              <div className='space-y-5 lg:hidden'>
+              <div className='space-y-3 lg:hidden'>
                 {DAY_LABELS.map((dayLabel, dayIndex) => {
                   const dayClasses = filteredSchedules.filter(
                     (schedule) => schedule.day === dayIndex
@@ -653,12 +658,14 @@ export default function RegistrarTimetablePage() {
                   if (dayClasses.length === 0) return null;
 
                   return (
-                    <section key={dayLabel} className='space-y-2'>
-                      <h2 className='flex items-center gap-2 text-h3 text-text-primary'>
+                    <section key={dayLabel} className='space-y-1.5'>
+                      <h2 className='flex items-center gap-2 text-body font-semibold text-text-primary'>
                         {dayLabel}
-                        <Badge tone='neutral'>{dayClasses.length}</Badge>
+                        <Badge tone='neutral' size='sm'>
+                          {dayClasses.length}
+                        </Badge>
                       </h2>
-                      <ul className='space-y-2'>
+                      <ul className='space-y-1.5'>
                         {dayClasses.map((schedule) => {
                           const subject = splitSubject(schedule.subject_label);
                           return (
@@ -666,39 +673,35 @@ export default function RegistrarTimetablePage() {
                               <Card
                                 className={
                                   conflictingClassIds.has(schedule.id)
-                                    ? 'border-danger/40 bg-danger-soft/40 p-4'
-                                    : 'p-4'
+                                    ? 'border-danger/40 bg-danger-soft/40 p-3 sm:p-4'
+                                    : 'p-3 sm:p-4'
                                 }
                               >
-                                <div className='flex items-start justify-between gap-3'>
+                                <div className='flex items-start justify-between gap-2'>
                                   <div className='min-w-0'>
                                     <p className='text-body font-semibold text-text-primary'>
                                       {subject.code}
                                     </p>
-                                    <p className='text-body-sm text-text-secondary'>
+                                    <p className='line-clamp-1 text-caption text-text-secondary'>
                                       {subject.title || '—'}
                                     </p>
                                   </div>
-                                  <Badge tone='neutral'>
+                                  <Badge tone='neutral' size='sm'>
                                     {schedule.mode_display ??
                                       schedule.mode ??
                                       '—'}
                                   </Badge>
                                 </div>
-                                <dl className='mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-body-sm'>
+                                <dl className='mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5 text-caption'>
                                   <div>
-                                    <dt className='text-caption text-text-tertiary'>
-                                      Time
-                                    </dt>
+                                    <dt className='text-text-tertiary'>Time</dt>
                                     <dd className='text-text-primary'>
                                       {formatTime(schedule.start_time)} –{' '}
                                       {formatTime(schedule.end_time)}
                                     </dd>
                                   </div>
                                   <div>
-                                    <dt className='text-caption text-text-tertiary'>
-                                      Room
-                                    </dt>
+                                    <dt className='text-text-tertiary'>Room</dt>
                                     <dd className='text-text-primary'>
                                       {schedule.room_name ??
                                         schedule.room ??
@@ -706,23 +709,19 @@ export default function RegistrarTimetablePage() {
                                     </dd>
                                   </div>
                                   <div>
-                                    <dt className='text-caption text-text-tertiary'>
-                                      Section
-                                    </dt>
+                                    <dt className='text-text-tertiary'>Section</dt>
                                     <dd className='text-text-primary'>
                                       {schedule.section_name}
                                     </dd>
                                   </div>
                                   <div>
-                                    <dt className='text-caption text-text-tertiary'>
-                                      Professor
-                                    </dt>
+                                    <dt className='text-text-tertiary'>Professor</dt>
                                     <dd className='text-text-primary'>
                                       {cleanTeacherName(schedule.prof_name)}
                                     </dd>
                                   </div>
                                 </dl>
-                                <div className='mt-3 flex gap-2'>
+                                <div className='mt-2 flex gap-2'>
                                   <Button
                                     variant='secondary'
                                     size='sm'

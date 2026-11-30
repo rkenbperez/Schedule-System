@@ -53,10 +53,10 @@ export default function TeacherAssignmentPage() {
       </div>
 
       {isLoading ? (
-        <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-          <CardSkeleton />
-          <CardSkeleton />
-          <CardSkeleton />
+        <div className='grid grid-cols-2 gap-4 lg:grid-cols-3'>
+          <CardSkeleton className='h-full' />
+          <CardSkeleton className='h-full' />
+          <CardSkeleton className='h-full' />
         </div>
       ) : isError ? (
         <Alert tone='danger' title='Unable to load your courses'>
@@ -69,7 +69,7 @@ export default function TeacherAssignmentPage() {
           description='Assignments will appear here once the registrar adds you to a course.'
         />
       ) : (
-        <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+        <div className='grid grid-cols-2 gap-4 lg:grid-cols-3'>
           {resolvedAssignments.map((assignment) => (
             <CourseCard
               key={assignment.id}

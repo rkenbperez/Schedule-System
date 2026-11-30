@@ -76,13 +76,13 @@ export default function ProfessorPreferenceDashboard() {
 
   if (isLoading) {
     return (
-      <section className='w-full space-y-6'>
+      <section className='w-full space-y-3 sm:space-y-6'>
         {header}
-        <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4'>
+        <div className='grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4'>
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className='h-[104px] animate-pulse rounded-card border border-border bg-surface-secondary'
+              className='h-20 animate-pulse rounded-card border border-border bg-surface-secondary sm:h-[104px]'
             />
           ))}
         </div>
@@ -93,33 +93,37 @@ export default function ProfessorPreferenceDashboard() {
   }
 
   return (
-    <section className='w-full space-y-6'>
+    <section className='w-full space-y-3 sm:space-y-6'>
       {header}
 
-      <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4'>
+      <div className='flex flex-wrap gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-4'>
         <StatCard
           label='Total Preferences'
           value={totalCount}
           hint='Across all subjects'
           icon={BookOpen}
+          className='max-sm:basis-[calc(50%-0.375rem)] max-sm:min-w-0 max-sm:p-3'
         />
         <StatCard
           label='Draft'
           value={draftCount}
           hint={draftCount > 0 ? 'Ready to submit' : 'Nothing pending'}
           icon={Clock}
+          className='max-sm:basis-[calc(50%-0.375rem)] max-sm:min-w-0 max-sm:p-3'
         />
         <StatCard
           label='Submitted'
           value={submittedCount}
           hint='Awaiting department head review'
           icon={Send}
+          className='max-sm:basis-[calc(50%-0.375rem)] max-sm:min-w-0 max-sm:p-3'
         />
         <StatCard
           label='Published'
           value={publishedCount}
           hint='Used for schedule generation'
           icon={CheckCircle}
+          className='max-sm:basis-[calc(50%-0.375rem)] max-sm:min-w-0 max-sm:p-3'
         />
       </div>
 

@@ -806,18 +806,16 @@ export default function RegistrarScheduleManagementPage() {
               teachers, and assignments.
             </CardDescription>
           </div>
-          <div className='grid w-full grid-cols-1 gap-2 sm:w-auto sm:grid-cols-2'>
+          <div className='flex flex-row flex-wrap items-center gap-2'>
             <Button
               variant='secondary'
               size='sm'
               onClick={() => handleDownloadTemplate('xlsx')}
               loading={importTemplate.isPending}
               icon={<Download size={14} aria-hidden='true' />}
-              className='w-full'
+              className='max-sm:h-8 max-sm:px-2 max-sm:text-xs'
             >
-              {importTemplate.isPending
-                ? 'Preparing…'
-                : 'Download Excel Template'}
+              {importTemplate.isPending ? 'Preparing…' : 'Excel Template'}
             </Button>
             <Button
               variant='secondary'
@@ -825,17 +823,18 @@ export default function RegistrarScheduleManagementPage() {
               onClick={() => handleDownloadTemplate('csv')}
               loading={importTemplate.isPending}
               icon={<Download size={14} aria-hidden='true' />}
-              className='w-full'
+              className='max-sm:h-8 max-sm:px-2 max-sm:text-xs'
             >
-              {importTemplate.isPending ? 'Preparing…' : 'Download Sample CSV'}
+              {importTemplate.isPending ? 'Preparing…' : 'Sample CSV'}
             </Button>
           </div>
         </CardHeader>
         <CardBody className='space-y-4'>
-          <div className='grid gap-3 sm:grid-cols-2'>
+          <div className='flex flex-row gap-3 sm:flex-col sm:items-stretch'>
             <SelectField
               id='import-academic-term'
               label='Academic term'
+              containerClassName='basis-[calc(50%-0.375rem)] min-w-0 sm:basis-auto'
               value={String(effectiveImportTermId ?? '')}
               onChange={(event) => {
                 const nextId = Number(event.target.value) || null;
@@ -851,64 +850,64 @@ export default function RegistrarScheduleManagementPage() {
                 </option>
               ))}
             </SelectField>
-            <label className='flex items-start gap-2 rounded-control border border-border bg-surface-secondary px-3 py-2.5'>
+
+            <div
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={cn(
+                'flex-1 basis-[calc(50%-0.375rem)] min-w-0 rounded-card border border-dashed p-4 text-center transition-colors sm:p-6',
+                isDragging
+                  ? 'border-apple-green-500 bg-apple-green-50'
+                  : 'border-border-control bg-surface-secondary'
+              )}
+            >
+              <button
+                type='button'
+                onClick={() => fileInputRef.current?.click()}
+                aria-describedby='import-file-hint'
+                className='flex w-full flex-col items-center gap-2 rounded-control py-2 text-center'
+              >
+                <span className='grid h-12 w-12 place-items-center rounded-full bg-apple-green-50 text-apple-green-700'>
+                  <UploadCloud size={24} aria-hidden='true' />
+                </span>
+                <span className='text-body font-medium text-text-primary'>
+                  Choose a file or drag and drop
+                </span>
+                <span
+                  id='import-file-hint'
+                  className='text-body-sm text-text-secondary'
+                >
+                  Excel or CSV (.xlsx, .xls, .csv)
+                </span>
+              </button>
               <input
-                type='checkbox'
-                checked={importAutoAssign}
-                onChange={(event) => setImportAutoAssign(event.target.checked)}
-                className='mt-0.5 h-4 w-4 rounded border-border text-apple-green-600'
+                ref={fileInputRef}
+                type='file'
+                accept='.xlsx,.xls,.csv'
+                onChange={handleFileChange}
+                className='sr-only'
+                tabIndex={-1}
               />
-              <span>
-                <span className='block text-body-sm font-medium text-text-primary'>
-                  Auto-assign teaching loads from imported preferences
-                </span>
-                <span className='block text-caption text-text-tertiary'>
-                  Unchecked by default. Existing manual assignments are
-                  preserved.
-                </span>
-              </span>
-            </label>
+            </div>
           </div>
 
-          <div
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-            className={cn(
-              'rounded-card border border-dashed p-5 text-center transition-colors sm:p-6',
-              isDragging
-                ? 'border-apple-green-500 bg-apple-green-50'
-                : 'border-border-control bg-surface-secondary'
-            )}
-          >
-            <button
-              type='button'
-              onClick={() => fileInputRef.current?.click()}
-              aria-describedby='import-file-hint'
-              className='flex w-full flex-col items-center gap-2 rounded-control py-2 text-center'
-            >
-              <span className='grid h-12 w-12 place-items-center rounded-full bg-apple-green-50 text-apple-green-700'>
-                <UploadCloud size={24} aria-hidden='true' />
-              </span>
-              <span className='text-body font-medium text-text-primary'>
-                Choose a file or drag and drop
-              </span>
-              <span
-                id='import-file-hint'
-                className='text-body-sm text-text-secondary'
-              >
-                Excel or CSV (.xlsx, .xls, .csv)
-              </span>
-            </button>
+          <label className='flex items-start gap-2 rounded-control border border-border bg-surface-secondary px-3 py-2.5'>
             <input
-              ref={fileInputRef}
-              type='file'
-              accept='.xlsx,.xls,.csv'
-              onChange={handleFileChange}
-              className='sr-only'
-              tabIndex={-1}
+              type='checkbox'
+              checked={importAutoAssign}
+              onChange={(event) => setImportAutoAssign(event.target.checked)}
+              className='mt-0.5 h-4 w-4 rounded border-border text-apple-green-600'
             />
-          </div>
+            <span>
+              <span className='block text-body-sm font-medium text-text-primary'>
+                Auto-assign teaching loads from imported preferences
+              </span>
+              <span className='block text-caption text-text-tertiary'>
+                Unchecked by default. Existing manual assignments are preserved.
+              </span>
+            </span>
+          </label>
 
           <div className='rounded-control border border-border bg-surface-secondary'>
             <button
@@ -1512,7 +1511,7 @@ export default function RegistrarScheduleManagementPage() {
             </TableContainer>
             </div>
 
-            <div className='space-y-3 md:hidden'>
+            <div className='flex flex-wrap gap-3 md:hidden'>
               {importBatches.map((batch) => {
                 const creates = batch.summary?.creates ?? 0;
                 const updates = batch.summary?.updates ?? 0;
@@ -1520,9 +1519,9 @@ export default function RegistrarScheduleManagementPage() {
                 return (
                   <div
                     key={batch.id}
-                    className='rounded-control border border-border bg-surface p-3'
+                    className='grow basis-40 min-w-0 rounded-control border border-border bg-surface p-3'
                   >
-                    <div className='flex items-start justify-between gap-2'>
+                    <div className='flex flex-wrap items-start justify-between gap-2'>
                       <div className='min-w-0'>
                         <p className='truncate text-body-sm font-medium text-text-primary'>
                           {batch.filename || `Batch #${batch.id}`}
@@ -1591,10 +1590,11 @@ export default function RegistrarScheduleManagementPage() {
           </div>
         </CardHeader>
         <CardBody className='space-y-4'>
-          <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+          <div className='flex flex-wrap gap-4'>
             <SelectField
               id='schedule-algorithm'
               label='Algorithm'
+              containerClassName='basis-[calc(50%-0.5rem)] min-w-0 sm:flex-1 sm:basis-0'
               value={algorithm}
               onChange={(event) => {
                 const next = event.target.value as typeof algorithm;
@@ -1610,6 +1610,7 @@ export default function RegistrarScheduleManagementPage() {
             <SelectField
               id='schedule-time-limit'
               label='Time limit'
+              containerClassName='basis-[calc(50%-0.5rem)] min-w-0 sm:flex-1 sm:basis-0'
               value={timeLimitS ?? ''}
               onChange={(event) =>
                 setTimeLimitS(event.target.value ? Number(event.target.value) : null)
@@ -1626,6 +1627,7 @@ export default function RegistrarScheduleManagementPage() {
             <SelectField
               id='schedule-term'
               label='Academic term'
+              containerClassName='basis-[calc(50%-0.5rem)] min-w-0 sm:flex-1 sm:basis-0'
               value={effectiveTermId ?? ''}
               onChange={(event) =>
                 setSelectedTermId(
@@ -1642,7 +1644,7 @@ export default function RegistrarScheduleManagementPage() {
               ))}
             </SelectField>
 
-            <div className='flex items-end'>
+            <div className='flex basis-[calc(50%-0.5rem)] items-end min-w-0 sm:flex-1 sm:basis-0'>
               <Button
                 onClick={handleGenerate}
                 loading={generateSchedule.isPending}
@@ -1764,8 +1766,8 @@ export default function RegistrarScheduleManagementPage() {
               )}
 
               {generateResult.unplaced.length > 0 && (
-                <Alert tone='warning' title='Unplaced meetings'>
-                  <ul className='space-y-2'>
+                <Alert tone='warning' title='Unplaced meetings' className='text-caption'>
+                  <ul className='max-h-48 space-y-1.5 overflow-y-auto pr-1'>
                     {generateResult.unplaced.slice(0, 10).map((meeting) => (
                       <li
                         key={meeting.meeting_id}
@@ -1794,6 +1796,7 @@ export default function RegistrarScheduleManagementPage() {
                           <Button
                             size='sm'
                             variant='secondary'
+                            className='h-8 px-2 text-xs'
                             disabled={
                               meeting.assignment_id <= 0 ||
                               resolveUnplaced.isPending
@@ -1834,7 +1837,7 @@ export default function RegistrarScheduleManagementPage() {
                     </LinkButton>
                   )}
                   {published ? (
-                    <Button disabled className='w-full sm:w-auto'>
+                    <Button disabled className='flex-1 sm:flex-none'>
                       Published
                     </Button>
                   ) : hardOverlaps === 0 &&
@@ -1843,7 +1846,7 @@ export default function RegistrarScheduleManagementPage() {
                       onClick={() => handlePublish(false)}
                       loading={publishRun.isPending}
                       disabled={conflictsPending}
-                      className='w-full sm:w-auto'
+                      className='flex-1 sm:flex-none'
                     >
                       {publishRun.isPending
                         ? 'Publishing…'
@@ -1855,7 +1858,7 @@ export default function RegistrarScheduleManagementPage() {
                       onClick={() => setPublishConfirmOpen(true)}
                       loading={publishRun.isPending}
                       disabled={conflictsPending}
-                      className='w-full sm:w-auto'
+                      className='flex-1 sm:flex-none'
                     >
                       Publish anyway
                     </Button>

@@ -49,31 +49,34 @@ export default function TeacherDashboard() {
       />
 
       {loading ? (
-        <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-          <CardSkeleton />
-          <CardSkeleton />
-          <CardSkeleton />
+        <div className='grid grid-cols-2 gap-4 lg:grid-cols-3'>
+          <CardSkeleton className='h-full' />
+          <CardSkeleton className='h-full' />
+          <CardSkeleton className='h-full' />
         </div>
       ) : (
         <>
-          <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+          <div className='flex flex-wrap gap-3 sm:grid sm:grid-cols-3'>
             <StatCard
               icon={BookOpen}
               label='Assigned courses'
               value={resolvedAssignments.length}
               hint='Across all sections'
+              className='max-sm:basis-[calc(50%-0.375rem)] max-sm:min-w-0 max-sm:p-3'
             />
             <StatCard
               icon={Clock}
               label='Unscheduled'
               value={unscheduledCount}
               hint='Needs a timetable slot'
+              className='max-sm:basis-[calc(50%-0.375rem)] max-sm:min-w-0 max-sm:p-3'
             />
             <StatCard
               icon={CalendarDays}
               label='Classes today'
               value={resolvedSchedules.length}
               hint='Scheduled meetings'
+              className='max-sm:basis-[calc(50%-0.375rem)] max-sm:min-w-0 max-sm:p-3'
             />
           </div>
 
@@ -102,7 +105,7 @@ export default function TeacherDashboard() {
                 }
               />
             ) : (
-              <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+              <div className='grid grid-cols-2 gap-4 lg:grid-cols-3'>
                 {resolvedSchedules.map((schedule) => (
                   <DashboardCourseCard key={schedule.id} schedule={schedule} />
                 ))}
