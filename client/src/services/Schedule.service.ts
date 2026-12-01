@@ -131,6 +131,13 @@ class ScheduleService {
     return data;
   }
 
+  async deleteTerm(id: number) {
+    await apiFetch(`${BASE_URL}/api/academics/terms/${id}/`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
   async getCourses(departmentId?: number, includeInactive?: boolean) {
     // /api/subjects/ is paginated; fetch all pages. An optional departmentId
     // scopes the list to subjects qualified by that department's professors.
@@ -647,7 +654,7 @@ class ScheduleService {
     headcount: number;
     program?: string | null;
     year_level?: number | null;
-    term_id?: number | null;
+    term?: number | null;
   }) {
     return apiJson(`${BASE_URL}/api/sections/`, {
       method: 'POST',

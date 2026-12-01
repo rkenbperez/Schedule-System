@@ -4,7 +4,11 @@ from drf_spectacular.utils import extend_schema_view, extend_schema
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
-from rest_framework.generics import ListCreateAPIView, RetrieveUpdateAPIView
+from rest_framework.generics import (
+    ListCreateAPIView,
+    RetrieveUpdateAPIView,
+    RetrieveUpdateDestroyAPIView,
+)
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -287,8 +291,8 @@ class AcademicTermsView(ListCreateAPIView):
         return [IsRegistrar()]
 
 
-class AcademicTermDetailView(RetrieveUpdateAPIView):
-    """Read or update a term. Terms are archived, never deleted."""
+class AcademicTermDetailView(RetrieveUpdateDestroyAPIView):
+    """Read, update, or delete a term. The active term cannot be deleted."""
 
     serializer_class = AcademicTermSerializer
     queryset = AcademicTerm.objects.all()
@@ -297,6 +301,13 @@ class AcademicTermDetailView(RetrieveUpdateAPIView):
         if self.request.method in permissions.SAFE_METHODS:
             return [IsAuthenticated()]
         return [IsRegistrar()]
+
+    def perform_destroy(self, instance):
+        if instance.is_active:
+            raise ValidationError(
+                {"detail": "The active academic term cannot be deleted."}
+            )
+        instance.delete()
 
 
 class AcademicTermActivateView(APIView):

@@ -5,8 +5,6 @@ import {
   ArrowUpRight,
   CalendarCheck,
   CheckCircle2,
-  Eye,
-  EyeOff,
   GraduationCap,
   ShieldCheck,
 } from 'lucide-react';
@@ -18,7 +16,6 @@ import {
   Alert,
   Button,
   Card,
-  IconButton,
   TextField,
 } from '../../components/ui';
 import SchedulePreview from './components/SchedulePreview';
@@ -47,7 +44,6 @@ const DEMO_ACCOUNTS = [
 ] as const;
 
 export default function Login() {
-  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -251,31 +247,12 @@ export default function Login() {
                     <TextField
                       id='password'
                       label='Password'
-                      type={showPassword ? 'text' : 'password'}
+                      type='password'
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
                       placeholder='Enter your password'
                       autoComplete='current-password'
                       required
-                      trailing={
-                        <IconButton
-                          type='button'
-                          label={
-                            showPassword ? 'Hide password' : 'Show password'
-                          }
-                          variant='ghost'
-                          size='sm'
-                          onClick={() =>
-                            setShowPassword((current) => !current)
-                          }
-                        >
-                          {showPassword ? (
-                            <EyeOff size={17} aria-hidden='true' />
-                          ) : (
-                            <Eye size={17} aria-hidden='true' />
-                          )}
-                        </IconButton>
-                      }
                     />
                   </div>
 

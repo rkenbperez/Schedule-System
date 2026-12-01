@@ -155,6 +155,16 @@ export function useActivateTerm() {
   });
 }
 
+export function useDeleteTerm() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => scheduleService.deleteTerm(id),
+    onSuccess: () => {
+      invalidateTermDependents(queryClient);
+    },
+  });
+}
+
 export function useCourses(opts?: {
   departmentId?: number;
   includeInactive?: boolean;
@@ -669,6 +679,7 @@ export function useCreateSubject() {
       units: number;
       lec_hours?: number;
       lab_hours?: number;
+      semester?: 1 | 2 | 3 | null;
     }) => scheduleService.createSubject(payload),
     onSuccess: () => {
       invalidateScheduleData(queryClient);
@@ -742,7 +753,7 @@ export function useCreateSection() {
       headcount: number;
       program?: string | null;
       year_level?: number | null;
-      term_id?: number | null;
+      term?: number | null;
     }) => scheduleService.createSection(payload),
     onSuccess: () => {
       invalidateScheduleData(queryClient);

@@ -35,7 +35,13 @@ class ProfessorsSerializer(serializers.ModelSerializer):
     is_department_head = serializers.SerializerMethodField(read_only=True)
     
     user_email = serializers.EmailField(write_only=True, required=False)
-    user_password = serializers.CharField(write_only=True, required=False)
+    user_password = serializers.CharField(
+        write_only=True, required=False, allow_blank=True
+    )
+    # Alias accepted from clients that post `password`.
+    password = serializers.CharField(
+        write_only=True, required=False, allow_blank=True
+    )
     user_is_staff = serializers.BooleanField(write_only=True, required=False, default=False)
     department_head = serializers.BooleanField(write_only=True, required=False, default=False)
     department_id = serializers.PrimaryKeyRelatedField(
@@ -67,6 +73,7 @@ class ProfessorsSerializer(serializers.ModelSerializer):
             "is_department_head",
             "user_email",
             "user_password",
+            "password",
             "user_is_staff",
             "department_head",
         ]
@@ -89,6 +96,7 @@ class ProfessorsSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         user_email = validated_data.pop("user_email", None)
         user_password = validated_data.pop("user_password", None)
+        user_password = user_password or validated_data.pop("password", None)
         user_is_staff = validated_data.pop("user_is_staff", False)
         department_head = validated_data.pop("department_head", False)
         is_active = validated_data.pop("is_active", None)
@@ -151,6 +159,8 @@ class ProfessorsSerializer(serializers.ModelSerializer):
         professor.department.save(update_fields=["head"])
 
     def update(self, instance, validated_data):
+        user_password = validated_data.pop("user_password", None)
+        user_password = user_password or validated_data.pop("password", None)
         department_head = validated_data.pop("department_head", None)
         is_active = validated_data.pop("is_active", None)
         old_department_id = instance.department_id
@@ -158,6 +168,9 @@ class ProfessorsSerializer(serializers.ModelSerializer):
         try:
             with transaction.atomic():
                 professor = super().update(instance, validated_data)
+                if user_password:
+                    professor.user.set_password(user_password)
+                    professor.user.save(update_fields=["password"])
                 if is_active is not None and professor.user.is_active != is_active:
                     professor.user.is_active = is_active
                     professor.user.save(update_fields=["is_active"])

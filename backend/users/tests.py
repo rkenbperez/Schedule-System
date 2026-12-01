@@ -1053,3 +1053,115 @@ class ProfessorDepartmentHeadSerializerTests(APITestCase):
 
         self.dept_a.refresh_from_db()
         self.assertIsNone(self.dept_a.head_id)
+
+    def test_patch_password_updates_login_password(self):
+        user = User.objects.create_user(
+            username="pwdprof",
+            email="pwdprof@example.com",
+            password="old-pass-123",
+        )
+        prof = Professors.objects.create(user=user, department=self.dept_a)
+
+        response = self.client.patch(
+            f"/api/profs/{prof.id}/",
+            {"user_password": "new-pass-456", "max_daily_hours": 6},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("new-pass-456"))
+        self.assertFalse(user.check_password("old-pass-123"))
+
+    def test_edit_modal_payload_updates_password(self):
+        # Mirrors the exact JSON the "Edit Professor" drawer submits:
+        # user_email + user_password + department_id + max hours (no role keys).
+        user = User.objects.create_user(
+            username="editmodal",
+            email="editmodal@example.com",
+            password="old-pass-123",
+        )
+        prof = Professors.objects.create(user=user, department=self.dept_a)
+
+        response = self.client.patch(
+            f"/api/profs/{prof.id}/",
+            {
+                "user_email": "editmodal@example.com",
+                "user_password": "brand-new-pass-789",
+                "department_id": self.dept_a.id,
+                "max_daily_hours": 8,
+                "max_consecutive": 4,
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("brand-new-pass-789"))
+        self.assertFalse(user.check_password("old-pass-123"))
+
+    def test_edit_payload_with_alias_keys_updates_password(self):
+        # Payload shape used by the Edit Professor form as reported:
+        # email + department (id) + max hours + new password.
+        user = User.objects.create_user(
+            username="aliasprof",
+            email="prof1@school.edu",
+            password="old-pass-123",
+        )
+        prof = Professors.objects.create(user=user, department=self.dept_a)
+
+        response = self.client.patch(
+            f"/api/profs/{prof.id}/",
+            {
+                "email": "prof1@school.edu",
+                "department": self.dept_a.id,
+                "max_daily_hours": 8,
+                "max_consecutive_slots": 4,
+                "password": "brand-new-pass-789",
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("brand-new-pass-789"))
+
+    def test_patch_professor_without_active_term_assignment(self):
+        # Regression: the list-only active-term filter must not hide detail
+        # routes, or PATCH 404s for professors with no active-term assignments.
+        AcademicTerm.objects.create(
+            year=2093,
+            semester=1,
+            start_date=date(2093, 1, 1),
+            end_date=date(2093, 5, 1),
+            is_active=True,
+        )
+        user = User.objects.create_user(
+            username="noassignprof",
+            email="noassignprof@example.com",
+            password="old-pass-123",
+        )
+        prof = Professors.objects.create(user=user, department=self.dept_a)
+
+        response = self.client.patch(
+            f"/api/profs/{prof.id}/",
+            {"max_daily_hours": 6},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        prof.refresh_from_db()
+        self.assertEqual(prof.max_daily_hours, 6)
+
+    def test_patch_without_password_keeps_existing(self):
+        user = User.objects.create_user(
+            username="keepprof",
+            email="keepprof@example.com",
+            password="old-pass-123",
+        )
+        prof = Professors.objects.create(user=user, department=self.dept_a)
+
+        response = self.client.patch(
+            f"/api/profs/{prof.id}/",
+            {"user_password": "", "max_daily_hours": 7},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("old-pass-123"))

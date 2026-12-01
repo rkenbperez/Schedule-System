@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.contrib.auth.models import User
 from django.db import IntegrityError, connection, transaction
 from django.test import TestCase
@@ -6,6 +8,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+from timetable.models import AcademicTerm
 from users.models import Professors
 
 from .models import Department, ProfessorSubject, Room, Section, Subject
@@ -248,4 +251,47 @@ class SubjectViewSetDepartmentFilterTests(APITestCase):
         self.assertEqual(
             self._listed_codes({"department": "not-a-number"}),
             {"SA101", "SA102", "SB201"},
+        )
+
+
+class AcademicTermDeleteTests(APITestCase):
+    def setUp(self):
+        self.staff = User.objects.create_user(
+            username="registrar",
+            email="termreg@example.com",
+            password="pass12345",
+            is_staff=True,
+        )
+        self.client.force_authenticate(user=self.staff)
+        self.active_term = AcademicTerm.objects.create(
+            year=2095,
+            semester=1,
+            start_date=date(2095, 1, 1),
+            end_date=date(2095, 5, 1),
+            is_active=True,
+        )
+        self.archived_term = AcademicTerm.objects.create(
+            year=2094,
+            semester=1,
+            start_date=date(2094, 1, 1),
+            end_date=date(2094, 5, 1),
+            is_active=False,
+        )
+
+    def test_cannot_delete_active_term(self):
+        response = self.client.delete(
+            f"/api/academics/terms/{self.active_term.id}/"
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertTrue(
+            AcademicTerm.objects.filter(pk=self.active_term.pk).exists()
+        )
+
+    def test_can_delete_archived_term(self):
+        response = self.client.delete(
+            f"/api/academics/terms/{self.archived_term.id}/"
+        )
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(
+            AcademicTerm.objects.filter(pk=self.archived_term.pk).exists()
         )

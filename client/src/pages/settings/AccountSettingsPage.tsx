@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, KeyRound, Mail, Shield, User } from 'lucide-react';
 import { useMe } from '../../hooks/useAuth';
+import { PasswordInput } from '../../components/ui';
 import type { User as AppUser } from '../../types/Types';
 import { useToast } from '../../hooks/useToast';
 import { accountService } from '../../services/Account.service';
@@ -136,41 +137,38 @@ export default function AccountSettingsPage() {
             <span className='text-body-sm font-medium text-text-secondary'>
               Current password
             </span>
-            <input
-              type='password'
+            <PasswordInput
               autoComplete='current-password'
               required
               value={oldPassword}
               onChange={(event) => setOldPassword(event.target.value)}
-              className='h-10 rounded-control border border-border bg-surface px-3 text-body-sm text-text-primary outline-none transition-colors focus:border-apple-green-400 focus:ring-2 focus:ring-apple-green-100'
+              className='h-10 text-body-sm'
             />
           </label>
           <label className='flex flex-col gap-1.5'>
             <span className='text-body-sm font-medium text-text-secondary'>
               New password
             </span>
-            <input
-              type='password'
+            <PasswordInput
               autoComplete='new-password'
               required
               minLength={8}
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
-              className='h-10 rounded-control border border-border bg-surface px-3 text-body-sm text-text-primary outline-none transition-colors focus:border-apple-green-400 focus:ring-2 focus:ring-apple-green-100'
+              className='h-10 text-body-sm'
             />
           </label>
           <label className='flex flex-col gap-1.5'>
             <span className='text-body-sm font-medium text-text-secondary'>
               Confirm new password
             </span>
-            <input
-              type='password'
+            <PasswordInput
               autoComplete='new-password'
               required
               minLength={8}
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              className='h-10 rounded-control border border-border bg-surface px-3 text-body-sm text-text-primary outline-none transition-colors focus:border-apple-green-400 focus:ring-2 focus:ring-apple-green-100'
+              className='h-10 text-body-sm'
             />
           </label>
         </div>

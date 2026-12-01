@@ -6,6 +6,7 @@ import type {
 } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../../lib/cn';
+import { PasswordInput } from './PasswordInput';
 
 export const inputClasses =
   'h-11 w-full rounded-control border border-border-control bg-surface px-3.5 text-body text-text-primary transition-colors placeholder:text-text-tertiary hover:border-text-tertiary aria-invalid:border-danger aria-invalid:focus-visible:outline-danger disabled:cursor-not-allowed disabled:bg-surface-secondary disabled:text-text-disabled';
@@ -90,21 +91,34 @@ export function TextField({
   trailing,
   ...props
 }: TextFieldProps) {
+  const isPassword = props.type === 'password';
+
   return (
     <div className={cn('space-y-1.5', containerClassName)}>
       <FieldLabel htmlFor={id} required={required}>
         {label}
       </FieldLabel>
       <div className='relative'>
-        <input
-          id={id}
-          required={required}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy(id, error, hint)}
-          className={cn(inputClasses, trailing ? 'pr-12' : undefined, className)}
-          {...props}
-        />
-        {trailing && (
+        {isPassword ? (
+          <PasswordInput
+            id={id}
+            required={required}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy(id, error, hint)}
+            className={cn('h-11 text-body', className)}
+            {...props}
+          />
+        ) : (
+          <input
+            id={id}
+            required={required}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy(id, error, hint)}
+            className={cn(inputClasses, trailing ? 'pr-12' : undefined, className)}
+            {...props}
+          />
+        )}
+        {!isPassword && trailing && (
           <div className='absolute inset-y-0 right-1 flex items-center'>
             {trailing}
           </div>
