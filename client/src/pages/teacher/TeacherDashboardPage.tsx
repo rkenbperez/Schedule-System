@@ -80,7 +80,7 @@ export default function TeacherDashboard() {
               icon={<Settings size={15} aria-hidden='true' />}
               className='justify-center'
             >
-              Preferences
+              Preferences &amp; Availability
             </LinkButton>
             <LinkButton
               to={`/teacher/${teacher}/rooms`}
