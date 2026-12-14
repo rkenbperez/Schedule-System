@@ -233,25 +233,25 @@ export default function HomePage() {
     <div className="min-h-screen bg-surface text-text-primary flex flex-col antialiased">
       {/* Top Navigation */}
       <header className="border-b border-border bg-surface/95 backdrop-blur-md sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-semibold tracking-tight text-text-primary group"
+            className="flex items-center gap-2 sm:gap-2.5 font-semibold tracking-tight text-text-primary group min-w-0"
           >
             <BrandMark className="transition-transform duration-200 group-hover:scale-105" />
-            <span className="text-[15px] tracking-[-0.015em]">Schedule Maker</span>
+            <span className="text-[15px] tracking-[-0.015em] truncate">Schedule Maker</span>
           </Link>
 
-          <nav className="flex items-center gap-6 text-sm font-medium text-text-secondary">
+          <nav className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-text-secondary shrink-0">
             <Link to="/student" className="hover:text-text-primary transition-colors">
-              Published Schedules
+              Schedules
             </Link>
-            <Link to="/guide" className="hover:text-text-primary transition-colors">
+            <Link to="/guide" className="hidden sm:inline hover:text-text-primary transition-colors">
               User Guide
             </Link>
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 rounded-control bg-apple-green-600 px-4 py-2 text-sm font-medium text-white shadow-[0_1px_2px_rgba(21,71,49,0.22)] hover:bg-apple-green-700 active:scale-[0.985] transition-all duration-150"
+              className="inline-flex items-center gap-1.5 rounded-control bg-apple-green-600 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white shadow-[0_1px_2px_rgba(21,71,49,0.22)] hover:bg-apple-green-700 active:scale-[0.985] transition-all duration-150"
             >
               Sign In
               <ArrowRight className="w-3.5 h-3.5" />
@@ -265,27 +265,27 @@ export default function HomePage() {
         <section className="relative overflow-hidden border-b border-border-light bg-surface-tertiary">
           <HeroVectors />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-7 animate-rise-in">
-              <h1 className="font-display text-4xl sm:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.08] text-text-primary text-balance">
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-6 sm:space-y-7 animate-rise-in">
+              <h1 className="font-display text-[1.875rem] sm:text-[3.25rem] font-semibold tracking-[-0.025em] leading-[1.12] sm:leading-[1.08] text-text-primary text-balance">
                 Conflict-free academic timetables, built for every term.
               </h1>
-              <p className="text-base sm:text-[17px] text-text-secondary leading-[1.65] max-w-xl">
+              <p className="text-sm sm:text-[17px] text-text-secondary leading-[1.65] max-w-xl">
                 Schedule Maker turns departmental workloads into verified weekly schedules—enforcing room capacity,
                 faculty availability, and consecutive-hour limits while optimizing teaching quality.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 rounded-control bg-apple-green-600 px-5 py-3 text-sm font-medium text-white shadow-[0_1px_2px_rgba(21,71,49,0.22)] hover:bg-apple-green-700 active:scale-[0.985] transition-all duration-150"
+                  className="inline-flex items-center justify-center gap-2 rounded-control bg-apple-green-600 px-5 py-3 text-sm font-medium text-white shadow-[0_1px_2px_rgba(21,71,49,0.22)] hover:bg-apple-green-700 active:scale-[0.985] transition-all duration-150"
                 >
                   Sign in to Portal
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/student"
-                  className="inline-flex items-center gap-2 rounded-control border border-border bg-surface px-5 py-3 text-sm font-medium text-text-primary shadow-[0_1px_2px_rgba(29,29,31,0.04)] hover:bg-surface-secondary hover:border-border-control active:scale-[0.985] transition-all duration-150"
+                  className="inline-flex items-center justify-center gap-2 rounded-control border border-border bg-surface px-5 py-3 text-sm font-medium text-text-primary shadow-[0_1px_2px_rgba(29,29,31,0.04)] hover:bg-surface-secondary hover:border-border-control active:scale-[0.985] transition-all duration-150"
                 >
                   Browse Published Schedules
                 </Link>
@@ -368,10 +368,10 @@ export default function HomePage() {
         </section>
 
         {/* Role-Scoped Workflows (Editorial Ruled Index) */}
-        <section className="max-w-6xl mx-auto px-6 py-20">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4 space-y-3">
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-text-primary">
+              <h2 className="font-display text-xl sm:text-3xl font-semibold tracking-[-0.02em] text-text-primary">
                 Built around academic roles
               </h2>
               <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
@@ -400,9 +400,9 @@ export default function HomePage() {
 
         {/* Three Scheduling Engines (Specification Strip) */}
         <section className="border-t border-border-light bg-surface-secondary">
-          <div className="max-w-6xl mx-auto px-6 py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
             <div className="max-w-2xl mb-10">
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-text-primary">
+              <h2 className="font-display text-xl sm:text-3xl font-semibold tracking-[-0.02em] text-text-primary">
                 Three engines, one evaluation contract
               </h2>
               <p className="mt-2 text-sm sm:text-base text-text-secondary leading-relaxed">

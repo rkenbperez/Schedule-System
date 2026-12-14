@@ -72,20 +72,22 @@ export default function TeacherDashboard() {
             : 'No active academic term configured'
         }
         actions={
-          <div className='flex flex-wrap items-center gap-2'>
+          <div className='grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center'>
             <LinkButton
               to={`/teacher/${teacher}/preferences`}
               variant='secondary'
               size='sm'
               icon={<Settings size={15} aria-hidden='true' />}
+              className='justify-center'
             >
-              Preferences &amp; Availability
+              Preferences
             </LinkButton>
             <LinkButton
               to={`/teacher/${teacher}/rooms`}
               variant='secondary'
               size='sm'
               icon={<Building2 size={15} aria-hidden='true' />}
+              className='justify-center'
             >
               Rooms
             </LinkButton>
@@ -94,6 +96,7 @@ export default function TeacherDashboard() {
               variant='primary'
               size='sm'
               icon={<CalendarDays size={15} aria-hidden='true' />}
+              className='col-span-2 justify-center sm:col-span-1'
             >
               Full Timetable
             </LinkButton>
